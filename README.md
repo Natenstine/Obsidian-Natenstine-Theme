@@ -1,95 +1,126 @@
-This is a sample theme for Obsidian ([https://obsidian.md](https://obsidian.md/)).
+# Natenstine
 
-## First Time publishing a theme?
+An Obsidian theme for long-form writing, research, and worldbuilding. Light mode pairs oxblood with warm cream. Dark mode pairs muted green with charcoal.
 
-### Quick start
+Cinzel Decorative is used for note titles and top-level headings, Cinzel for lower headings and callout titles, and Inter for prose and the interface. All three fonts are bundled for offline use.
 
-<img width="244" alt="Pasted image 20220822135601" src="https://user-images.githubusercontent.com/693981/186000386-4f4da987-fcaf-4aa5-aed4-e34b5901255d.png">
+[Light mode preview](screenshot.png) · [Dark mode preview](screenshot-dark.png)
 
-First, choose **Use this template**. That will create a copy of this repository (repo) under your Github profile. Then, you will want to _clone_ your new repository to your computer.
+[Illustrated Natenstine Theme Guide](docs/Natenstine%20Theme%20Guide.md)
 
-Once you have the repo locally on your computer, there are a couple of placeholder fields you will need to fill in.
+## Install locally
 
-1. Inside the `manifest.json` file, change the "name" field to whatever you want the name of your theme to be. For example:
+Copy `manifest.json` and `theme.css` into `.obsidian/themes/Natenstine/` in your vault. In Obsidian, open **Settings → Appearance → Themes** and select **Natenstine**. Use Obsidian's **Base color scheme** to choose light, dark, or system mode.
 
-  ```json
-  {
-    "name": "Moonstone",
-    "version": "0.0.0",
-    "minAppVersion": "1.0.0"
-  }
-  ```
+Oxblood and green are Natenstine’s default accents. A custom accent chosen in **Settings → Appearance → Accent color** carries across themes in the vault. Use the reset icon to return to Natenstine’s defaults.
 
-2. Also inside the manifest.json file, you can include your name under next to the "author" field.
+## Reading options
 
-After you have those fields configured, all that's left to do is add your styles! All of your CSS needs to be inside the file `theme.css` which is located at root of your repository.
+Install [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings) to find these options under **Settings → Style Settings → Natenstine**. The theme uses the standard values by default.
 
-## Adding your theme to the Theme Gallery
+| Setting | Options |
+| --- | --- |
+| Reading width | Narrow (64ch), Standard (76ch), Wide (90ch). Applies when **Settings → Editor → Readable line length** is enabled. |
+| Note line spacing | Compact (1.5), Standard (1.65), Relaxed (1.8). |
+| Quieter titles | Use Cinzel for the inline note title and level-one headings. |
+| Plain initials | Use the surrounding text colour for title and heading initials. |
+| Stronger contrast | Strengthen secondary text, borders, selection, and focus outlines. |
+| Follow system contrast | Apply the stronger contrast treatment when your system requests higher contrast. |
+| Desktop writing focus | Tint the active editing line and soften inactive pane headers. |
 
-### Add a screenshot thumbnail
+Obsidian's **Font size** control still sets the note text size. File names and titles wrap in narrow panes, and wide Markdown tables scroll inside their own containers. Resolved links are underlined, missing wiki-links are dashed, and keyboard focus has a visible outline.
 
-Inside the repository, include a screenshot thumbnail of your theme. You can name the file anything, for example `screenshot.png`. This image will be used for the small preview in the theme list.
+## Per-note layouts
 
-Your screenshot file should be `16:9` aspect ratio.
-The recommended size is 512x288.
+Add layouts to the note's `cssclasses` property. Layouts can be combined.
 
-### Submit your theme for review
+```yaml
+---
+cssclasses:
+  - natenstine-wide-tables
+  - natenstine-wide-bases
+---
+```
 
-To have your theme included in the Theme Gallery, you will need to submit a Pull Request to [`obsidianmd/obsidian-releases`](https://github.com/obsidianmd/obsidian-releases#community-theme).
+- **`natenstine-wide`** uses the available pane width with the usual editor gutters. It suits wide Markdown tables and embedded Bases.
+- **`natenstine-quiet`** uses Cinzel for titles, plain initials, and subtler blockquotes and table headings.
+- **`natenstine-wide-tables`** gives top-level Markdown tables more room in Reading view and Live Preview while prose keeps its usual width.
+- **`natenstine-wide-bases`** does the same for top-level embedded Bases, including inline `base` code blocks. Both block widths use Obsidian’s **Readable line length** setting. Nested blocks follow their parent’s width.
+- **`natenstine-code-scroll`** preserves long lines and column alignment in fenced code blocks in Reading view. Scroll horizontally within the block to read the full line.
 
-## Releasing Versions _(Optional)_
+The code copy button can be reached by keyboard and appears when focused.
 
-If your theme is getting more and more complex, you might want to start thinking about how your theme will stay compatible with different versions of Obsidian. Introduced in v0.16 of Obsidian, themes support [Github Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). This means that you can specify which versions of your theme are compatible with which versions of Obsidian.
+## Research views
 
-### Steps for releasing the initial version of your theme (1.0.0)
+Note Properties sit in a rounded panel with visible row dividers and focus states. Bases table headers, selection, and cards follow the current palette. Canvas uses a softer grid, more legible card and group labels, and preserves the colours assigned to individual items.
 
-1. From your theme's repository, click on "Releases".
-   
-<img width="235" alt="Pasted image 20220822145001" src="https://user-images.githubusercontent.com/693981/186000441-287a1a97-65f6-4b5f-ba66-810ceae91cd3.png">
+Embedded notes, headings, and blocks use a bordered panel with a visible source link. For example, `![[Archive Reference#Survey of 1848]]` embeds just that section.
 
-2. On the Releases page, there should be a button to **Draft a new Release**. Press it.
+Use `[!evidence]`, `[!source]`, and `[!open-question]` for research callouts. Each has its own icon, and open questions have a dashed edge.
 
-<img width="202" alt="Pasted image 20220822145048" src="https://user-images.githubusercontent.com/693981/186000664-6c63ae14-f685-4d39-bfe6-324f95cd9669.png">
+```markdown
+> [!evidence] Map comparison
+> Two surviving maps place the bridge at the bend.
+```
 
-3. Fill out the Release information form.
-	- **Choose a Tag**: Type in the name of the version number here. At the bottom of the dropdown should be a button to create a new tag with your latest theme changes. Choose this option.
-		<img width="340" alt="Pasted image 20220822145648" src="https://user-images.githubusercontent.com/693981/186000848-bd1c2619-ea09-4e70-a886-40769cda6921.png">
-	- **Release Title**: This can be the version number.
-	- **Description** _Optional_: Anything that changed
-	- **Files:** The most important part of this form is uploading the files. You can do this by dragging 'n dropping the `manifest.json` file and the `theme.css` file your for theme inside the file upload field.
+Use a `[!figure]` callout for a map or scan, with the caption on a separate italicised line. Footnote links and their return links are underlined.
 
-<img width="946" alt="Pasted image 20220822145356" src="https://user-images.githubusercontent.com/693981/186000772-e689ecea-c3b7-4e9d-9204-7ad62c0123aa.png">
+```markdown
+> [!figure] Survey plate
+> ![[Survey plate.png]]
+>
+> *Figure 1. Western reach, survey of 1848.*
+>
+> [[Archive Reference#Survey of 1848|Source notes]]
+```
 
-4. Click "Publish Release."
-5. Make sure that `versions.json` is set up correctly. This file is a map.
-  ```json
-  {
-    "1.0.0": "0.16.0"
-  }
-  ```
-  
-  This means that version 1.0.0 of your theme is compatible with version 0.16.0 of Obsidian. For the initial release of your theme, you shouldn't need to make any changes to this file.
- 
-### Steps for releasing new versions
+Use a `[!gallery]` callout to group maps, scans, or reference images. Add each image as a list item with an optional caption indented beneath it. Columns adapt to the available note width.
 
-Releasing a new version of your theme is the same as releasing the initial version.
+```markdown
+> [!gallery] Survey plates
+> - ![[Survey plate.png|Western reach map]]
+>
+>   *Figure 1. The western reach.*
+>
+> - ![[Archive map.png|North crossing map]]
+>
+>   *Figure 2. The north crossing.*
+```
 
-1. From your theme's repository, click on "Releases."
-2. On the Releases page, there should be a button to **Draft a new Release**. Press it.
-3. Fill out the Release information form.
-	- **Choose a Tag**: Type in the name of the version number here. At the bottom of the dropdown should be a button to create a new tag with your latest theme changes. Choose this option.
-		<img width="333" alt="Pasted image 20220822145812" src="https://user-images.githubusercontent.com/693981/186000912-f494def9-0f67-4662-92bf-bd278082455f.png">
-	- **Release Title**: This can be the version number.
-	- **Description** _Optional_: Anything that changed
-	- **Files:** The most important part of this form is uploading the files. You can do this by dragging 'n dropping the `manifest.json` file and the `theme.css` file your for theme inside the file upload field.
+Outline and Bookmarks use the current accent for active rows. Backlink previews use a distinct surface, and Graph lines and focused nodes follow the theme palette.
 
-4. Click "Publish Release."
-5. Update the `versions.json` file in your repository. For the initial release of your theme, you probably didn't need to make any changes to the `versions.json` file. When you release subsequent versions of your theme; however, it's best practice to include the new version as entry in the versions.json file. So this might look like:
-  ```json
-  {  
-		"1.0.0": "0.16.0",
-		"1.0.1": "0.16.0"
-  }
-  ```
+Use `[!dossier]` before a paragraph to put an image and key facts beside the prose in wide Reading view panes. In the editor and on phones or narrow panes, it stacks with the prose. Use `[!timeline]` with a list of dated entries and bold the dates for easier scanning.
 
-  What's important to note here is: the new version is included as the "key" and the "value" is the minimum version of Obsidian that your theme compatible with. So if the new version of your theme is only compatible with an Insider version of Obsidian, it's important to set this value accordingly. This will prevent users on older versions of Obsidian from updating to the newer version of your theme.
+```markdown
+> [!dossier] Western Reach
+> ![[Survey plate.png|Map of the western reach]]
+>
+> - **Location:** North crossing
+> - **Source:** [[Archive Reference]]
+
+The alder bank marks the first bend in the survey route.
+
+> [!timeline] Field surveys
+> - **14 March 1848** — First survey records the ford.
+> - **3 May 1856** — Notebook records the south bridge.
+```
+
+## Task statuses
+
+| Write | Status | Marker |
+| --- | --- | --- |
+| `- [/] Compare maps` | In progress | Slash |
+| `- [>] Revisit in spring` | Deferred | Chevron |
+| `- [-] Use the damaged plate` | Cancelled | Cross |
+
+The markers work in notes and in Tasks and Dataview task results. In Tasks, register `>` as a custom status if you want to use it in status filters or checkbox cycling. The theme styles the symbols and the plugin manages their behaviour.
+
+## Print and PDF
+
+Choose **More options → Export to PDF** on a note. Either screen mode produces white pages with dark text and oxblood accents. Markdown tables fit the page, long code lines wrap, and the stylesheet keeps headings, table rows, and short callouts together where the page has room.
+
+Put `> [!page-break] Page break` on its own between two sections to start the following section on a new PDF page. The marker is visible in Obsidian and hidden in the export.
+
+The built-in PDF viewer uses Natenstine’s palette for the toolbar, thumbnails, and search controls. PDF page colours follow Obsidian’s own viewer setting.
+
+The embedded fonts are distributed under the SIL Open Font License 1.1. The font notices are included in [theme.css](theme.css).
